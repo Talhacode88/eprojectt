@@ -1,0 +1,313 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    outline: none;
+    border: none;
+    font-family: 'Montserrat', sans-serif;
+    text-decoration: none;
+  }
+
+  nav {
+    padding: 20px;
+    color: white;
+    background: linear-gradient(45deg, #fabd14, #eb9616);
+  }
+
+  nav button {
+    padding: 5px 15px;
+    border-radius: 50px;
+    
+    background: transparent;
+    color: black;
+    font-weight: 900;
+    text-transform: capitalize;
+    
+  }
+
+  nav h2 {
+    color: white;
+  }
+
+
+
+
+
+
+  /* Carousel Styling */
+  .carousel-item {
+    height: 600px;
+    min-height: 400px;
+    position: relative;
+  }
+
+  .carousel-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(85%);
+  }
+
+  .carousel-caption {
+    bottom: 100px;
+  }
+
+  .carousel-caption h5 {
+    font-size: 2.8rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+
+  .carousel-caption p {
+    font-size: 1.3rem;
+  }
+
+  @media (max-width: 768px) {
+    .carousel-caption {
+      bottom: 50px;
+    }
+
+    .carousel-caption h5 {
+      font-size: 1.4rem;
+    }
+
+    .carousel-caption p {
+      font-size: 0.9rem;
+    }
+  }
+
+  /* Product Cards */
+  .card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 20px;
+    background: #fff;
+    border-radius: 30px;
+    box-shadow: 0 0 30px rgba(0, 0, 0, .04);
+    transition: 0.4s ease;
+  }
+
+  .card:hover {
+    transform: scale(1.05);
+  }
+
+  .card .card-image {
+    position: relative;
+    width: 100%;
+    height: 280px;
+    padding: 10px;
+    text-align: center;
+    background: #f4f4f4;
+    border-radius: 12px;
+  }
+
+  .card .card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 12px;
+    transition: 0.4s ease;
+  }
+
+  .card:hover .card-image img {
+    transform: scale(1.02) rotate(-3deg) translateX(-5px);
+  }
+
+  .card .card-image .bx-star {
+    cursor: pointer;
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    padding: 10px;
+    font-size: 20px;
+    color: #f7ae04;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 0 30px rgba(0, 0, 0, .04);
+  }
+
+  .card .card-content h3 {
+    color: #222;
+    font-size: 22px;
+    margin-top: 20px;
+  }
+
+  .card .card-content p {
+    margin: 8px 0 22px;
+    font-size: 18px;
+    font-weight: 500;
+    color: #555;
+    text-align: justify;
+  }
+
+   #btnCart{
+    cursor: pointer;
+    color: #fff;
+    width: 230px;
+    height: 50px;
+    font-size: 20px;
+    font-weight: 600;
+    border-radius: 12px;
+    background: linear-gradient(45deg, #fabd14, #eb9616);
+    border: none;
+    
+  }
+.ddd{
+  width: 140px;
+  margin-left: 5px;
+    cursor: pointer;
+    color: #fff;
+     height: 50px;
+    font-size: 20px;
+    font-weight: 600;
+    border-radius: 12px;
+    background: linear-gradient(45deg, #fabd14, #eb9616);
+    border: none;
+    
+}
+
+
+  .container h1{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 40px;
+    font-weight: 600;
+  }
+  nav i {
+color: white;
+cursor: pointer;
+}
+nav i:hover{
+    color: #555;
+}
+/* SIDE MENU STYLING */
+.side-menu {
+  height: 100%;
+  width: 0; /* hidden by default */
+  position: fixed;
+  top: 0;
+  left: 0;
+  background-color: #111;
+  overflow-x: hidden;
+  transition: 0.3s;
+  padding-top: 60px;
+  z-index: 9999;
+}
+
+.side-menu a {
+  padding: 10px 20px;
+  text-decoration: none;
+  font-size: 18px;
+  color: white;
+  display: block;
+  transition: 0.2s;
+}
+
+.side-menu a:hover {
+  background-color: #575757;
+}
+
+.side-menu .close-btn {
+  position: absolute;
+  top: 10px;
+  right: 20px;
+  font-size: 30px;
+  text-decoration: none;
+  color: white;
+}
+.PRODUCTSHEADIND{
+padding-top: 10px;
+font-family: Georgia, 'Times New Roman', Times, serif;
+cursor: pointer;
+
+}
+#byproducts{
+  background-color:red;
+  color: white;
+  padding: 10px;
+  border-radius: 10px;
+ 
+ 
+  
+  
+
+}
+#byproducts:hover{
+  background-color: white;
+  color:red;
+  border: 1px solid red;
+
+}
+
+
+#bybrands{
+   background-color:red;
+  color: white;
+  padding: 10px;
+  border-radius: 10px;
+  margin-left: 5px;
+     
+}
+#bybrands:hover{
+  background-color: white;
+  color:red;
+  border: 1px solid red;
+
+}
+#productsbox{
+  
+ background-color: rgb(54, 53, 53);
+
+ margin-top: 5px;
+   padding: 10px;
+   border-radius: 10px;
+   display:none ;
+}
+#productsbox button{
+  background: transparent;
+text-decoration: underline;
+ padding: 5px;
+    color: white;
+  border-radius: 10px;
+  
+
+}
+#brandsbox{
+  background-color: rgb(54, 53, 53);
+  margin-left:10px ;
+ margin-top: 5px;
+   padding: 10px;
+   border-radius: 10px;
+   display: none;
+   
+}
+#brandsbox button{
+  background: transparent;
+text-transform: uppercase;
+ padding: 5px;
+    color: white;
+  border-radius: 10px;
+}
+.boxes{
+  background-color: #928e8e;
+  border-radius: 10px;
+color: white;
+padding: 5px;
+display: none;
+  
+}
+.btndd{
+  position: absolute;
+  right: 30px;
+  background: transparent;
+  
+
+  
+}
+
+
+

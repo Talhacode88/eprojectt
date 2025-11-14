@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fashion Product Comparison</title>
+   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://unpkg.com/boxicons@2.1.2/css/boxicons.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #f50505, #f5f7fa);
+      margin: 0;
+      padding: 0;
+      color: #333;
+    }
+
+    header {
+      text-align: center;
+      padding: 30px 10px;
+      color: white;
+      background: rgba(0,0,0,0.2);
+      backdrop-filter: blur(5px);
+      border-bottom: 1px solid rgba(255,255,255,0.2);
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      letter-spacing: 1px;
+    }
+
+    .selection-box {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin: 20px auto;
+      padding: 20px;
+    }
+
+    select, button {
+      padding: 12px 15px;
+      border-radius: 12px;
+      border: 1px solid #ccc;
+      font-size: 15px;
+      min-width: 160px;
+      background: white;
+      transition: all 0.3s ease;
+    }
+
+    select:focus {
+      outline: none;
+      border-color: #f50505;
+      box-shadow: 0 0 8px rgba(168,197,89,0.5);
+    }
+
+    button {
+      background-color: #f50505;
+      color: white;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #f50505;
+      transform: scale(1.05);
+    }
+
+    .compare-section {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-top: 30px;
+    }
+
+    .vs {
+      font-size: 26px;
+      font-weight: 700;
+      color: #f50505;
+      margin: 0 10px;
+      text-shadow: 0 0 5px rgba(0,0,0,0.1);
+    }
+
+    .container {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 25px;
+      margin-top: 40px;
+      padding: 10px 20px;
+    }
+
+    .card {
+      width: 300px;
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(15px);
+      border-radius: 18px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      padding: 25px;
+      transition: 0.3s ease-in-out;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+    }
+
+    .card img {
+      width: 110px;
+      display: block;
+      margin: 0 auto 10px;
+      border-radius: 50%;
+      background: white;
+      padding: 8px;
+    }
+
+    .card h3 {
+      text-align: center;
+      color: #333;
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+      border-bottom: 2px solid #f576d9;
+      padding-bottom: 5px;
+    }
+
+    .card p {
+      margin: 6px 0;
+      font-size: 0.95rem;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      padding: 15px;
+      background: rgba(0,0,0,0.05);
+      font-size: 14px;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+ <!-- NAV -->
+  <nav class="navbar   d-flex justify-content-between align-items-center px-3 shadow-sm">
+<button id="menuBtn" >☰</button>
+
+
+ <a href="./index.html" style="text-decoration: none;"><h2 class="m-0 text-center flex-grow-1">GIFTS ONLINE</h2></a>
+  <i class="fa-solid fa-cart-shopping fs-4 outline-dark"></i>
+</nav>
+
+<!-- SIDE MENU -->
+<div id="sideMenu" class="side-menu">
+  <a href="#" class="close-btn" id="closeMenu">&times;</a>
+  <a href="./index.html">Home</a>
+  <a href="./products.html">Products</a>
+  <a href="./contactus.html">Contact Us</a>
+  <a href="./COMPARE.HTML">Compare</a>
+  <a href="about.html">About Us</a>
+  <a href="signup.html">Sign Up</a>
+ 
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <header>
+    <h1>Fashion Product Comparison</h1>
+  </header>
+
+  <div class="selection-box">
+    <select id="gender" onchange="updateProductTypes()">
+      <option value="">Select Gender</option>
+      <option value="Men">Men</option>
+      <option value="Women">Women</option>
+      <option value="TransGender">TransGender</option>
+    </select>
+
+    <select id="brand1">
+      <option value="">Select Brand 1</option>
+      <option value="Khaadi">Khaadi</option>
+      <option value="Gul Ahmed">Gul Ahmed</option>
+      <option value="Bonanza">Bonanza</option>
+      <option value="Sapphire">Sapphire</option>
+    </select>
+
+    <select id="brand2">
+      <option value="">Select Brand 2</option>
+      <option value="Khaadi">Khaadi</option>
+      <option value="Gul Ahmed">Gul Ahmed</option>
+      <option value="Bonanza">Bonanza</option>
+      <option value="Sapphire">Sapphire</option>
+    </select>
+
+    <select id="type">
+      <option value="">Select Product</option>
+    </select>
+
+    <button onclick="showProducts()">Show Products</button>
+  </div>
+
+  <div class="compare-section">
+    <select id="product1"></select>
+    <span class="vs">VS</span>
+    <select id="product2"></select>
+    <button onclick="compare()">Compare</button>
+  </div>
+
+  <div id="compareBox" class="container"></div>
+
+  <footer>© 2025 EasyCompare | Designed with Sarwan Ahmed</footer>
+
+  <script>
+    const genderTypes = {
+      "Men": ["Kurta", "Shalwar Kameez", "Casual Shirt", "Formal Shirt"],
+      "Women": ["Lawn Collection", "Luxury Pret", "Embroidery Suit", "Winter Shawl"],
+      "TransGender": ["Lawn Collection", "Luxury Pret", "Casual Wear"]
+    };
+
+    const products = {
+      "Men": {
+        "Khaadi": {
+          "Kurta": [{ name: "Classic Cotton Kurta", image: "https://upload.wikimedia.org/wikipedia/en/2/2d/Khaadi_Logo.png", price: "Rs 3,200", fabric: "Cotton", color: "White", style: "Simple", size: "S, M, L", rating: "★★★★☆", delivery: "3 Days", material: "100% Cotton", returnPolicy: "7 Days", availability: "In Stock" }]
+        },
+        "Bonanza": {
+          "Kurta": [{ name: "Blended Kurta", image: "https://upload.wikimedia.org/wikipedia/en/b/b8/Bonanza_logo.png", price: "Rs 3,500", fabric: "Cotton Blend", color: "Grey", style: "Modern", size: "M, L", rating: "★★★★☆", delivery: "4 Days", material: "Cotton Mix", returnPolicy: "5 Days", availability: "Limited" }]
+        }
+      },
+      "Women": {
+        "Khaadi": {
+          "Lawn Collection": [{ name: "Printed Lawn Suit", image: "https://upload.wikimedia.org/wikipedia/en/2/2d/Khaadi_Logo.png", price: "Rs 3,000", fabric: "Lawn", color: "Pink", style: "Printed", size: "S, M, L", rating: "★★★★☆", delivery: "3 Days", material: "Soft Cotton", returnPolicy: "7 Days", availability: "In Stock" }]
+        },
+        "Sapphire": {
+          "Lawn Collection": [{ name: "Fresh Lawn Set", image: "https://upload.wikimedia.org/wikipedia/en/5/55/Sapphire_Pakistan_logo.png", price: "Rs 3,200", fabric: "Lawn", color: "Light Green", style: "Casual", size: "S, M, L", rating: "★★★★☆", delivery: "2 Days", material: "Fine Lawn", returnPolicy: "7 Days", availability: "In Stock" }]
+        }
+      },
+      "TransGender": {
+        "Khaadi": {
+          "Casual Wear": [{ name: "Trendy Mix Shirt", image: "https://upload.wikimedia.org/wikipedia/en/2/2d/Khaadi_Logo.png", price: "Rs 2,900", fabric: "Cotton", color: "Teal", style: "Casual", size: "M, L", rating: "★★★★☆", delivery: "3 Days", material: "Soft Cotton", returnPolicy: "7 Days", availability: "In Stock" }]
+        }
+      }
+    };
+
+    function updateProductTypes() {
+      const gender = document.getElementById("gender").value;
+      const typeSelect = document.getElementById("type");
+      typeSelect.innerHTML = <option value="">Select Product Type</option>;
+      if (gender && genderTypes[gender]) {
+        genderTypes[gender].forEach(t => {
+          typeSelect.innerHTML += <option value="${t}">${t}</option>;
+        });
+      }
+    }
+
+    function showProducts() {
+      const gender = document.getElementById("gender").value;
+      const brand1 = document.getElementById("brand1").value;
+      const brand2 = document.getElementById("brand2").value;
+      const type = document.getElementById("type").value;
+
+      if (!gender || !brand1 || !brand2 || brand1 === brand2 || !type) {
+        alert("Please select gender, two different brands, and a product type!");
+        return;
+      }
+
+      const p1 = document.getElementById("product1");
+      const p2 = document.getElementById("product2");
+      p1.innerHTML = <option value="">Select ${brand1} Product</option>;
+      p2.innerHTML = <option value="">Select ${brand2} Product</option>;
+
+      if (products[gender][brand1] && products[gender][brand1][type]) {
+        products[gender][brand1][type].forEach((item, i) => {
+          p1.innerHTML += <option value="${gender}-${brand1}-${type}-${i}">${item.name}</option>;
+        });
+      }
+
+      if (products[gender][brand2] && products[gender][brand2][type]) {
+        products[gender][brand2][type].forEach((item, i) => {
+          p2.innerHTML += <option value="${gender}-${brand2}-${type}-${i}">${item.name}</option>;
+        });
+      }
+    }
+
+    function compare() {
+      const val1 = document.getElementById("product1").value;
+      const val2 = document.getElementById("product2").value;
+      if (!val1 || !val2) return alert("Select both products!");
+
+      const [g1, b1, t1, i1] = val1.split("-");
+      const [g2, b2, t2, i2] = val2.split("-");
+
+      const p1 = products[g1][b1][t1][i1];
+      const p2 = products[g2][b2][t2][i2];
+
+      document.getElementById("compareBox").innerHTML = `
+        <div class="card">
+          <img src="${p1.image}">
+          <h3>${b1} - ${p1.name}</h3>
+          <p><b>Price:</b> ${p1.price}</p>
+          <p><b>Fabric:</b> ${p1.fabric}</p>
+          <p><b>Color:</b> ${p1.color}</p>
+          <p><b>Style:</b> ${p1.style}</p>
+          <p><b>Size:</b> ${p1.size}</p>
+          <p><b>Material:</b> ${p1.material}</p>
+          <p><b>Delivery:</b> ${p1.delivery}</p>
+          <p><b>Return Policy:</b> ${p1.returnPolicy}</p>
+          <p><b>Availability:</b> ${p1.availability}</p>
+          <p><b>Rating:</b> ${p1.rating}</p>
+        </div>
+
+        <div class="vs">VS</div>
+
+        <div class="card">
+          <img src="${p2.image}">
+          <h3>${b2} - ${p2.name}</h3>
+          <p><b>Price:</b> ${p2.price}</p>
+          <p><b>Fabric:</b> ${p2.fabric}</p>
+          <p><b>Color:</b> ${p2.color}</p>
+          <p><b>Style:</b> ${p2.style}</p>
+          <p><b>Size:</b> ${p2.size}</p>
+          <p><b>Material:</b> ${p2.material}</p>
+          <p><b>Delivery:</b> ${p2.delivery}</p>
+          <p><b>Return Policy:</b> ${p2.returnPolicy}</p>
+          <p><b>Availability:</b> ${p2.availability}</p>
+          <p><b>Rating:</b> ${p2.rating}</p>
+        </div>
+      `;
+    }
+  </script>
+   <script src="https://code.jquery.com/jquery-3.7.1.js" integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4=" crossorigin="anonymous"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="./js.js"></script>
+
+
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sign Up</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: linear-gradient(to right, #ffd89b, #19547b);
+      margin: 0;
+    }
+    .container {
+      background: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      width: 300px;
+      text-align: center;
+    }
+    h2 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+    input {
+      width: 90%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    button {
+      width: 95%;
+      padding: 10px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 6px;
+      background: #19547b;
+      color: white;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background: #19547b;
+    }
+    p {
+      margin-top: 15px;
+    }
+    a {
+      text-decoration: none;
+      color: #19547b;
+    }
+    .checkbox {
+      margin: 10px 0;
+      font-size: 14px;
+    }
+    /*  Small devices (mobile phones) */
+    @media (max-width: 480px) {
+      body {
+        padding: 5px;
+      }
+      .container {
+        padding: 20px;
+        width: 100%;
+      }
+      h2 {
+        font-size: 20px;
+      }
+      input, button {
+        font-size: 14px;
+        padding: 10px;
+      }
+    }
+
+    /* Medium devices set up */
+    @media (min-width: 481px) and (max-width: 768px) {
+      .container {
+        max-width: 400px;
+        padding: 25px;
+      }
+      h2 {
+        font-size: 24px;
+      }
+      input, button {
+        font-size: 15px;
+      }
+    }
+
+    /* Large devices set up */
+    @media (min-width: 769px) {
+      .container {
+        max-width: 400px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Create Account</h2>
+    <input type="text" id="signup-username" placeholder="Username" required>
+    <input type="email" id="email-input" placeholder="Email" required>
+    <input type="password" id="signup-password" placeholder="Password" required>
+    <input type="password" id="confirm-password" placeholder="Confirm Password" required>
+    
+    <div class="checkbox">
+      <input type="checkbox" id="show-password" onclick="togglePassword()"> Show Password
+    </div>
+    
+    <button onclick="signUp()">Sign Up</button>
+    <p>Already have an account? <a href="login.html">Login</a></p>
+  </div>
+
+  <script>
+    function togglePassword() {
+      const passwordField = document.getElementById("signup-password");
+      const confirmPasswordField = document.getElementById("confirm-password");
+      const checkbox = document.getElementById("show-password");
+
+      if (checkbox.checked) {
+        passwordField.type = "text";
+        confirmPasswordField.type = "text";
+      } else {
+        passwordField.type = "password";
+        confirmPasswordField.type = "password";
+      }
+    }
+
+    function signUp() {
+      const username = document.getElementById("signup-username").value;
+      const password = document.getElementById("signup-password").value;
+      const confirmPassword = document.getElementById("confirm-password").value;
+
+      if (!username || !password || !confirmPassword) {
+        alert("Please fill all fields.");
+        return;
+      }
+
+      if (password !== confirmPassword) {
+        alert("Passwords do not match!");
+        return;
+      }
+
+      
+
+      // Get existing users from localStorage or empty array
+    let users = JSON.parse(localStorage.getItem("users")) || [];
+
+    // Check if username already exists
+    const userExists = users.some(user => user.username === username);
+    if (userExists) {
+      alert("Username already taken. Please choose another one.");
+      return;
+    }
+
+    // Add new user
+    users.push({ username, password });
+
+    // Save back to localStorage
+    localStorage.setItem("users", JSON.stringify(users));
+
+    alert("Sign Up successful! Please login.");
+    window.location.href = "login.html";
+    }
+    
+  </script>
+</body>
+</html>
